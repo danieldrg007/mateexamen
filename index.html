@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mate | Web educativa</title>
+
+  <!-- Fuente agradable para lectura -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- MathJax configurado para $...$ y $$...$$ -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$','$$'], ['\\[','\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <!-- ⚠️ Elige UNA de estas rutas según cómo sirvas los archivos -->
+  <script type="module" src="src/main.js"></script> <!-- si abres /public/ directamente -->
+  <!-- <script type="module" src="/src/main.js"></script>  si sirves desde la raíz del proyecto -->
+</head>
+<body>
+  <!-- Fondo decorativo -->
+  <div class="bg-orbits" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">
+        <!-- logo simple -->
+        <svg viewBox="0 0 48 48" width="28" height="28" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="22" fill="url(#g)" opacity=".18"/>
+          <path d="M13 25h22M17 17h14M17 33h14" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Mate</h1>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="practica">Práctica</button>
+      <button class="tab-btn" data-tab="examen">Examen</button>
+      <button class="tab-btn" data-tab="lecciones">Lecciones</button>
+      <button class="tab-btn" data-tab="estadisticas">Estadísticas</button>
+    </nav>
+  </header>
+
+  <!-- Contenido -->
+  <main class="shell">
+    <!-- Panel principal (Práctica) -->
+    <section id="tab-practica" class="tab active card">
+      <header class="panel-head">
+        <h2>Práctica</h2>
+        <p class="sub">Resuelve una pregunta y recibe retroalimentación inmediata.</p>
+      </header>
+
+      <div id="practice-body"></div>
+
+      <div class="toolbar">
+        <button id="btn-siguiente" class="btn">Siguiente</button>
+        <button id="btn-ver-pista" class="btn ghost">Pista</button>
+        <button id="btn-ver-pasos" class="btn ghost">Pasos</button>
+        <button id="btn-ver-respuesta" class="btn ghost">Respuesta</button>
+      </div>
+    </section>
+
+    <!-- Examen -->
+    <section id="tab-examen" class="tab card">
+      <header class="panel-head">
+        <h2>Examen</h2>
+        <p class="sub">Simulacro con cronómetro y resultados detallados.</p>
+      </header>
+
+      <div class="controls">
+        <label class="field">
+          <span>Preguntas</span>
+          <input id="numq" type="number" min="1" value="10" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span>Tiempo (min)</span>
+          <input id="timer" type="number" min="0" value="0" inputmode="numeric">
+        </label>
+        <button id="btn-generar" class="btn">Generar</button>
+        <button id="btn-entregar" class="btn ghost">Entregar</button>
+      </div>
+
+      <div id="exam-meta" class="meta"></div>
+      <ol id="exam-list" class="exam-list"></ol>
+      <div id="results" class="results" hidden></div>
+    </section>
+
+    <!-- Lecciones -->
+    <section id="tab-lecciones" class="tab card">
+      <header class="panel-head">
+        <h2>Lecciones</h2>
+        <p class="sub">Ejemplos guiados y ejercicios generados al vuelo.</p>
+      </header>
+      <div id="lesson-gen"></div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section id="tab-estadisticas" class="tab card">
+      <header class="panel-head">
+        <h2>Estadísticas</h2>
+        <p class="sub">Tu progreso general.</p>
+      </header>
+      <div id="stats"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Hecho con ❤ para aprender</span>
+  </footer>
+</body>
+</html>
